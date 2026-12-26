@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6f3ec" id="themeColor">
+<title>键盘软件 · RK K99</title>
+<script>
+/* 在样式加载前确定主题，避免深色模式闪白 */
+(function () {
+  try {
+    var mode = localStorage.getItem("k99-theme-mode") || "system";
+    var dark = mode === "dark" || (mode === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    document.documentElement.dataset.themeMode = mode;
+  } catch (e) {
+    document.documentElement.dataset.theme = "light";
+    document.documentElement.dataset.themeMode = "system";
+  }
+})();
+</script>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/app.css?v=1.14.0">
+</head>
+<body>
+<div id="app" class="app-shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <rect x="3" y="10" width="34" height="21" rx="6" fill="none" stroke="currentColor" stroke-width="2.4"/>
+          <rect x="8" y="15" width="5" height="5" rx="1.4" fill="currentColor"/>
+          <rect x="16" y="15" width="5" height="5" rx="1.4" fill="currentColor"/>
+          <rect x="24" y="15" width="8" height="5" rx="1.4" fill="currentColor"/>
+          <rect x="8" y="23" width="16" height="4" rx="1.6" fill="currentColor"/>
+          <rect x="27" y="23" width="5" height="4" rx="1.6" fill="currentColor"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <b>键盘软件</b>
+        <span>RK K99 · 本地控制台</span>
+      </div>
+    </div>
+
+    <nav class="nav" id="nav">
+      <button class="nav-item" data-page="dashboard">
+        <span class="nav-ico" data-icon="grid"></span><span>概览</span>
+      </button>
+      <button class="nav-item" data-page="keys">
+        <span class="nav-ico" data-icon="keyboard"></span><span>按键映射</span>
+      </button>
+      <button class="nav-item" data-page="light">
+        <span class="nav-ico" data-icon="sparkles"></span><span>灯光效果</span>
+      </button>
+      <button class="nav-item" data-page="aurora">
+        <span class="nav-ico" data-icon="music"></span><span>极光联动</span>
+      </button>
+      <button class="nav-item" data-page="macro">
+        <span class="nav-ico" data-icon="activity"></span><span>宏管理</span>
+      </button>
+      <button class="nav-item" data-page="perf">
+        <span class="nav-ico" data-icon="gauge"></span><span>性能设置</span>
+      </button>
+      <button class="nav-item" data-page="profiles">
+        <span class="nav-ico" data-icon="layers"></span><span>配置库</span>
+        <span class="nav-badge" id="profileCount">0</span>
+      </button>
+      <button class="nav-item" data-page="test">
+        <span class="nav-ico" data-icon="activity"></span><span>按键测试</span>
+      </button>
+      <button class="nav-item" data-page="settings">
+        <span class="nav-ico" data-icon="settings"></span><span>设置</span>
+      </button>
+      <button class="nav-item" data-page="about">
+        <span class="nav-ico" data-icon="info"></span><span>关于</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="device-mini" id="deviceMini">
+        <div class="device-mini-orb"><span class="status-dot" id="sideDot"></span></div>
+        <div class="device-mini-info">
+          <b id="sideDeviceName">RK K99</b>
+          <span id="sideDeviceState">正在检测…</span>
+        </div>
+        <button class="icon-btn" id="reconnectBtn" title="重新连接" data-icon="refresh"></button>
+      </div>
+      <div class="sidebar-version">键盘软件 v1.14.0 · 第三方重写界面</div>
+    </div>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar">
+      <div class="page-head">
+        <h1 id="pageTitle">概览</h1>
+        <p id="pageSubtitle">连接键盘，开始打造属于你的输入手感</p>
+      </div>
+      <div class="topbar-actions">
+        <div class="theme-switch" id="themeSwitch">
+          <button class="theme-trigger" id="themeTrigger" title="主题：跟随系统" aria-haspopup="true" aria-expanded="false" aria-label="切换主题">
+            <span class="theme-sun" data-icon="sun"></span>
+            <span class="theme-moon" data-icon="moon"></span>
+          </button>
+          <div class="theme-menu" id="themeMenu" role="menu" aria-label="主题模式">
+            <button type="button" data-theme-mode="system" role="menuitemradio" aria-checked="true">
+              <span class="tm-ico" data-icon="monitor"></span><span>跟随系统</span><span class="theme-check" data-icon="check"></span>
+            </button>
+            <button type="button" data-theme-mode="light" role="menuitemradio" aria-checked="false">
+              <span class="tm-ico" data-icon="sun"></span><span>浅色</span><span class="theme-check" data-icon="check"></span>
+            </button>
+            <button type="button" data-theme-mode="dark" role="menuitemradio" aria-checked="false">
+              <span class="tm-ico" data-icon="moon"></span><span>深色</span><span class="theme-check" data-icon="check"></span>
+            </button>
+          </div>
+        </div>
+        <div class="conn-pill" id="connPill">
+          <span class="status-dot" id="connDot"></span>
+          <div class="conn-text">
+            <b id="connTitle">未连接</b>
+            <span id="connSub">请检查接收器</span>
+          </div>
+        </div>
+        <button class="profile-chip" id="profileChip" title="打开配置库">
+          <span class="profile-chip-ico" data-icon="bookmark"></span>
+          <span class="profile-chip-text">
+            <span>当前配置</span>
+            <b id="currentProfileName" data-no-i18n>键盘当前配置</b>
+          </span>
+          <span class="dirty-dot" id="dirtyDot" title="有未保存的更改"></span>
+        </button>
+        <div class="split-btn">
+          <button class="btn ghost" id="saveBtn">
+            <span data-icon="save"></span> 保存
+          </button>
+          <button class="btn ghost split-caret" id="saveMenuBtn" title="更多保存方式">
+            <span data-icon="chevronDown"></span>
+          </button>
+        </div>
+        <button class="btn primary" id="applyBtn">
+          <span data-icon="upload"></span> 应用到键盘
+        </button>
+      </div>
+    </header>
+
+    <main class="main" id="main"></main>
+  </div>
+</div>
+
+<div class="modal-root" id="modal-root"></div>
+<div class="toast-root" id="toast-root"></div>
+
+<script type="module" src="assets/js/app.js?v=1.14.0"></script>
+</body>
+</html>
