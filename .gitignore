@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# Local environment / portable runtime
+runtime/
+_deps/
+.venv/
+venv/
+
+# Local user data (profiles, light presets, backups, settings, logs)
+data/
+
+# Temporary files
+.tmp_*
+*.tmp
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
